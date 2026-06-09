@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sweet-ila-d25874390a-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-326065-coll-f575f514aed9462cbbfac559f55e5548/ # e.g. /infallible-naveen-... sweet-ila-d25874390a/
+  scaleTargetRef:
+    name: sweet-ila-d25874390a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sweet-ila-d25874390a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
